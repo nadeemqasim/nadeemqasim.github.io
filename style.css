@@ -113,3 +113,78 @@ h3 {
     font-size: 2rem;
   }
 }
+
+/* Research note pages */
+.back {
+  margin: 0 0 2rem;
+  font-size: 0.9rem;
+}
+
+.note-title {
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.note .site-header .meta {
+  margin-top: 0.6rem;
+}
+
+.note > p,
+.note ul {
+  margin: 1.4rem 0 0;
+}
+
+.note li + li {
+  margin-top: 0.4rem;
+}
+
+.note h2 {
+  margin: 2.4rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.note figure {
+  margin: 2rem 0 0;
+}
+
+.note img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.note figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: #6b6b69;
+}
+
+.note table {
+  width: 100%;
+  margin: 2rem 0 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.note th,
+.note td {
+  padding: 0.45rem 0.6rem 0.45rem 0;
+  text-align: left;
+  border-bottom: 1px solid #e8e6e6;
+}
+
+.note th {
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .note-title {
+    font-size: 1.55rem;
+  }
+
+  .note table {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distinguishing claims in natural language explanations of LLM activations in Qwen (7B, 27B) · Qasim Nadeem</title>
+  <meta name="description" content="Can the drop in reconstruction score from deleting a claim separate entailed from unsupported claims in Qwen natural language autoencoders (7B, 27B)?">
+  <link rel="canonical" href="https://nadeemqasim.github.io/research/nla-reconstruction/">
+
+  <meta property="og:title" content="Distinguishing claims in natural language explanations of LLM activations in Qwen (7B, 27B)">
+  <meta property="og:description" content="Can the drop in reconstruction score from deleting a claim separate entailed from unsupported claims in Qwen natural language autoencoders (7B, 27B)?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nadeemqasim.github.io/research/nla-reconstruction/">
+  <meta property="og:image" content="https://nadeemqasim.github.io/research/nla-reconstruction/fig-summary.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- GoatCounter analytics (self-hosted script; ignores localhost; opt out with #toggle-goatcounter) -->
+  <script data-goatcounter="https://qsmndm.goatcounter.com/count" async src="/js/site.js"></script>
+</head>
+<body>
+  <main class="container">
+    <p class="back"><a href="/">&larr; Qasim Nadeem</a></p>
+
+    <article class="note">
+      <header class="site-header">
+        <h1 class="note-title">Distinguishing claims in natural language explanations of LLM activations in Qwen (7B, 27B)</h1>
+        <p class="meta">Research Note &middot; November 2026</p>
+      </header>
+
+      <p>I analyzed the reliability of an interpretability tool that agents can use to monitor other agents. I tested Qwen (7B, 27B) natural language autoencoders (NLAs) that peek inside an LLM and output natural language for a given activation. They're trained by encoding the activation as text and decoding that text to reconstruct the original activation. Since the output can carry unsupported claims, I checked whether the drop in reconstruction score from deleting claims can separate those entailed by the LLM input from unsupported ones.</p>
+
+      <p>There is an average score gap, but it resides mainly in the last sentence of the output. Separation is generally poor: AUROC 0.58 on 7B and 0.49 on 27B, where 0.5 is chance.</p>
+
+      <figure>
+        <a href="fig-summary.png"><img src="fig-summary.png" alt="AUROC with 95% confidence intervals. All claims: 7B 0.581, 27B 0.490. Final explanation sentence: 7B 0.668, 27B 0.696. Elsewhere in explanation: 7B 0.542, 27B 0.506." width="1980" height="759"></a>
+        <figcaption>AUROC by where the claim appears in the explanation. The dashed line is chance.</figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr><th>Model</th><th>Mean drop, entailed / unsupported (pp)</th><th>AUROC (95% CI)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Qwen2.5-7B, layer 20</td><td>1.58 / 0.94</td><td>0.581 [0.551, 0.613]</td></tr>
+          <tr><td>Qwen3.6-27B, layer 42</td><td>4.15 / 2.66</td><td>0.490 [0.451, 0.529]</td></tr>
+        </tbody>
+      </table>
+
+      <figure>
+        <a href="fig-position.png"><img src="fig-position.png" alt="Mean FVE drop when a claim is deleted. 27B: final sentence true 29.1, false 4.6; elsewhere true 0.7, false 1.5. 7B: final sentence true 3.3, false 1.2; elsewhere true 0.8, false 0.8." width="1980" height="748"></a>
+        <figcaption>Mean drop in reconstruction score (FVE, percentage points) when one claim is deleted. "True" means entailed by the input.</figcaption>
+      </figure>
+
+      <h2>Setup</h2>
+      <ul>
+        <li>100 Wikipedia introductions from Re-DocRED, cut to hold length constant, with one explanation per document for its last token.</li>
+        <li>Each explanation was split into claims, which an LLM judge labeled entailed, unsupported, or irrelevant. I checked 20 random text and claim pairs by hand.</li>
+        <li>Each claim was deleted on its own and the shortened explanation rescored.</li>
+      </ul>
+      <p>The results only cover one model family, one dataset, and one token position per document.</p>
+    </article>
+
+    <footer class="site-footer">
+      <nav class="links" aria-label="Related links">
+        <a href="https://www.lesswrong.com/posts/nmXzfwsEpGtfG4Bw2/deletion-gap-of-reconstruction-in-natural-language" target="_blank" rel="noopener noreferrer" data-goatcounter-click="out-nla-lesswrong" data-goatcounter-title="NLA note: LessWrong">Discussion on LessWrong</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/nadeemqasim/nla_reconstruction_study" target="_blank" rel="noopener noreferrer" data-goatcounter-click="out-nla-github" data-goatcounter-title="NLA note: GitHub">Code and data on GitHub</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
