@@ -21,7 +21,7 @@ body {
 }
 
 .container {
-  max-width: 860px;
+  max-width: 980px;
   margin: 0 auto;
   min-height: 100vh;
   display: flex;
@@ -114,7 +114,11 @@ h3 {
   }
 }
 
-/* Research note pages */
+/* Research note pages: keep the original 860px column */
+.container--note {
+  max-width: 860px;
+}
+
 .back {
   margin: 0 0 2rem;
   font-size: 0.9rem;
